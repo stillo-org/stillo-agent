@@ -3,6 +3,7 @@
   --font: "Inter", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Fira Code", "Source Code Pro", ui-monospace, monospace;
   --accent: #007aff;
+  --on-accent: #ffffff;
   --accent-hover: #0066d6;
   --accent-soft: rgba(0, 122, 255, 0.12);
   --danger: #ff3b30;
@@ -296,7 +297,7 @@ select#model option { background: var(--surface); color: var(--text); }
 .primary, .text-button {
   border: 0; border-radius: 8px; padding: 6px 14px; font-weight: 500; font-size: 13.5px;
 }
-.primary { background: var(--accent); color: white; }
+.primary { background: var(--accent); color: var(--on-accent); }
 .primary:hover { background: var(--accent-hover); }
 .text-button { background: var(--hover); color: var(--text); }
 .text-button:hover { background: var(--active); }
@@ -311,7 +312,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
   border-radius: 20px; background: var(--surface); border: 0.5px solid var(--line-strong);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); transition: box-shadow 0.15s, border-color 0.15s;
 }
-#composer:focus-within { border-color: rgba(0, 122, 255, 0.45); box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 24px rgba(0, 0, 0, 0.08); }
+#composer:focus-within { border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 24px rgba(0, 0, 0, 0.08); }
 #input { display: block; width: 100%; resize: none; border: 0; outline: none; background: transparent;
          font-size: 14.5px; line-height: 1.5; max-height: 240px; padding: 2px 0 6px; user-select: text; cursor: text; }
 #input::placeholder { color: var(--text-3); }
@@ -320,7 +321,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 #voice-partial { font-size: 12.5px; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 50%; }
 #mic.on { background: rgba(255, 59, 48, 0.14); color: var(--danger); animation: pulse 1.4s infinite; }
 .send { width: 32px; height: 32px; border-radius: 50%; border: 0; display: grid; place-items: center;
-        background: var(--accent); color: white; transition: opacity 0.15s, transform 0.1s; }
+        background: var(--accent); color: var(--on-accent); transition: opacity 0.15s, transform 0.1s; }
 .send:active { transform: scale(0.94); }
 .send:disabled { opacity: 0.3; }
 .send.stop { background: var(--text); color: var(--bg); }
@@ -368,7 +369,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 #menu { position: fixed; z-index: 30; min-width: 180px; padding: 5px; border-radius: 10px; background: var(--surface);
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22), 0 0 0 0.5px var(--line-strong); }
 #menu button { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 5px 10px; border-radius: 6px; font-size: 13.5px; }
-#menu button:hover { background: var(--accent); color: white; }
+#menu button:hover { background: var(--accent); color: var(--on-accent); }
 #menu button.danger { color: var(--danger); }
 #menu button.danger:hover { background: var(--danger); color: white; }
 #menu .sep { height: 0.5px; background: var(--line); margin: 4px 6px; }
@@ -408,7 +409,7 @@ body.app #header { cursor: default; }
 .edit-box { width: min(82%, 640px); display: flex; flex-direction: column; gap: 8px; }
 .edit-box textarea { resize: none; border-radius: 14px; border: 0.5px solid var(--line-strong); padding: 10px 14px;
                      background: var(--surface); outline: none; line-height: 1.5; }
-.edit-box textarea:focus { border-color: rgba(0, 122, 255, 0.45); box-shadow: 0 0 0 3px var(--accent-soft); }
+.edit-box textarea:focus { border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .edit-row { display: flex; justify-content: flex-end; gap: 6px; }
 
 /* ---------- the compact bar (double Shift): just the input, growing into the full chat once something is sent */

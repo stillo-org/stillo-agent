@@ -8,6 +8,7 @@
  *   stillo-agent --mcp SOCKET RUN TOKEN   the MCP server Claude Code starts (mcp.c) */
 #include "agent.h"
 #include <gtk/gtk.h>
+#include "../core/palette.h"
 #include <errno.h>
 #include <string.h>
 #include <unistd.h>
@@ -143,7 +144,19 @@ static gboolean dark_theme(void) {
 static void send_theme(void) {
     JsonObject *e = json_object_new();
     json_object_set_string_member(e, "type", "theme");
-    json_object_set_boolean_member(e, "dark", dark_theme());
+    gboolean dark = dark_theme();
+    json_object_set_boolean_member(e, "dark", dark);
+    GSettingsSchemaSource *src = g_settings_schema_source_get_default();
+    g_autoptr(GSettingsSchema) look = src ? g_settings_schema_source_lookup(src, "org.gnome.desktop.interface", TRUE) : NULL;
+    g_autoptr(GSettings) interface = look ? g_settings_new_full(look, NULL, NULL) : NULL;
+    const FgPalette *p = fg_palette_current(interface);
+    if (p != &fg_palettes[0]) {
+        static const char *const names[FG_TONES] = {"background", "surface", "view", "ink", "muted", "border", "accent",
+                                                    "on_accent"};
+        JsonObject *colors = json_object_new();
+        for (int t = 0; t < FG_TONES; t++) json_object_set_string_member(colors, names[t], fg_palette_color(p, dark, t));
+        json_object_set_object_member(e, "colors", colors);
+    }
     json_object_set_boolean_member(e, "layer", layer && mode == MODE_OVERLAY);
     json_object_set_string_member(e, "mode", mode == MODE_APP ? "app" : "overlay");
     GtkSettings *gs = gtk_settings_get_default();
@@ -863,7 +876,7 @@ static gboolean no_context_menu(WebKitWebView *v, WebKitContextMenu *menu, GdkEv
 static void theme_changed(GSettings *s, const char *key, gpointer data) {
     (void)s;
     (void)data;
-    if (g_strcmp0(key, "color-scheme") == 0 || g_strcmp0(key, "font-name") == 0) send_theme();
+    if (g_strcmp0(key, "color-scheme") == 0 || g_strcmp0(key, "gtk-theme") == 0 || g_strcmp0(key, "font-name") == 0) send_theme();
 }
 
 /* The overlay goes away when another window gets the focus: a click on a window outside the panel, Alt+Tab,

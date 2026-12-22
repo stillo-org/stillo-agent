@@ -150,6 +150,13 @@ function clip(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); return s.
 
 function applyTheme(e) {
   document.documentElement.dataset.theme = e.dark ? "dark" : "light";
+  /* A color theme other than the default brings its own tones; without one the stylesheet's apply. */
+  const c = e.colors || {}, style = document.documentElement.style;
+  const tones = { "--accent": c.accent, "--accent-hover": c.accent, "--on-accent": c.on_accent, "--bg": c.background,
+    "--panel": c.background, "--side": c.surface, "--surface": c.view, "--surface-2": c.surface, "--text": c.ink,
+    "--text-2": c.muted, "--user": c.surface, "--code-bg": c.surface,
+    "--accent-soft": c.accent && c.accent + "2e" };
+  for (const name in tones) tones[name] ? style.setProperty(name, tones[name]) : style.removeProperty(name);
   document.body.classList.toggle("layer", !!e.layer);
   if (e.mode) setMode(e.mode);
   document.body.classList.toggle("reduce-motion", !!e.reduce_motion);
