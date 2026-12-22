@@ -2,7 +2,7 @@
 
 # Stillo Agent
 
-An AI agent for the Stillo desktop. A quick double tap of Shift opens it; a compact bar asks a quick question, and the full window keeps chats, projects and sub-agents. It can act on selected text (explain, rewrite, translate with Super+Shift+T), read images and screenshots, and works with Claude (including your own Claude Code sign-in), ChatGPT and other models. Local commands and desktop control run only after you approve them.
+An AI agent for the Stillo desktop. A quick double tap of Shift opens it; a compact bar asks a quick question, and the full window keeps chats, projects and sub-agents. It can act on selected text (explain, rewrite, translate with Super+Shift+T), read images and screenshots, powers dictation, call transcripts and summaries in Stillo Notes, and works with Claude (including your own Claude Code sign-in), ChatGPT and other models. Local commands and desktop control run only after you approve them.
 
 ![Approving desktop control](docs/readme/agent-approval.webp)
 
@@ -10,9 +10,13 @@ An AI agent for the Stillo desktop. A quick double tap of Shift opens it; a comp
 
 ## Install
 
-On Arch Linux or Manjaro, add Stillo's signed pacman repository once ([four steps on stillo.org](https://stillo.org/packages.html)), then:
+Add Stillo's signed package repository once ([steps on stillo.org](https://stillo.org/packages.html)), then install the package. On Arch Linux or Manjaro:
 
     sudo pacman -S stillo-agent
+
+On Ubuntu 24.04, Ubuntu 26.04 or Debian 13 (64-bit PCs):
+
+    sudo apt install stillo-agent
 
 [Stillo Linux](https://github.com/0xhashit/stillo-linux) comes with it. Set it up in Settings > Agent.
 
